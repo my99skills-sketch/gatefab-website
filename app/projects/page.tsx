@@ -1,53 +1,31 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
-import CTABand from '@/components/CTABand'
+import ProjectPortfolio from '@/components/ProjectPortfolio'
 import { buildMetadata } from '@/lib/seo'
 import { projects } from '@/data/projects'
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Gatefab Projects | Designer Gates Across Bangalore',
-  description: 'Genuine Gatefab projects — designer gates, laser-cut gates and architectural metalwork completed for villas and homes across Bangalore.',
+  title: 'Gatefab Project Portfolio | Gates & Architectural Metalwork',
+  description: 'Explore Gatefab project work in designer gates and architectural metalwork. Verified project stories are published as customer permissions and details are confirmed.',
   path: '/projects',
 })
 
 export default function ProjectsPage() {
+  const verifiedProjects = projects.filter((project) => !project.isPlaceholder)
   return (
     <>
       <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects' }]} />
-      <section className="container-page pt-8 pb-16">
-        <div className="eyebrow mb-3">Project Portfolio</div>
-        <h1 className="text-5xl mb-6 max-w-2xl">Gates We&rsquo;ve Designed and Built</h1>
-        <p className="text-ink/70 max-w-2xl leading-relaxed mb-14">
-          Every project below is a real Gatefab installation — location, material, finish and
-          design concept as delivered. Only genuine, verified work is published here.
-        </p>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((p) => (
-            <Link key={p.slug} href={`/projects/${p.slug}`} className="block border border-ink/10 hover:border-bronze/60 transition-colors">
-              <div className="blueprint-frame aspect-[4/3] bg-ink/5 flex items-center justify-center">
-                <span className="text-ink/30 text-xs font-mono px-4 text-center">[ project photo ]</span>
-              </div>
-              <div className="p-5">
-                <div className="text-xs font-mono text-ink/40 mb-1">{p.location}</div>
-                <h2 className="font-display text-lg">
-                  {p.isPlaceholder ? 'Example project template' : p.title}
-                </h2>
-              </div>
-            </Link>
-          ))}
+      <section className="container-page pb-16 pt-10 md:pt-14">
+        <div className="eyebrow mb-3">Project portfolio</div>
+        <h1 className="mb-6 max-w-3xl text-4xl leading-tight md:text-6xl">Ideas, details and metalwork in context.</h1>
+        <p className="mb-10 max-w-2xl leading-relaxed text-ink/65">Browse completed work and project stories. Only projects with verified details and appropriate publication permission are eligible to appear here.</p>
+        <ProjectPortfolio projects={verifiedProjects} />
+        <div className="mt-14 flex flex-col gap-4 border-t border-ink/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <div><h2 className="text-2xl">Have a project in mind?</h2><p className="mt-2 text-sm text-ink/60">Share your requirement and explore the next step with Gatefab.</p></div>
+          <Link href="/get-started" className="btn-primary">Start a request</Link>
         </div>
-
-        {projects.every((p) => p.isPlaceholder) && (
-          <p className="mt-10 text-xs font-mono text-ink/40 max-w-2xl">
-            ⚠️ This portfolio currently shows only the placeholder template. Add real, verified
-            projects in data/projects.ts (or via the CMS once connected) before launch — see
-            README.md.
-          </p>
-        )}
       </section>
-      <CTABand />
     </>
   )
 }
