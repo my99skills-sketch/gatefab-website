@@ -4,7 +4,17 @@ import { products } from '@/data/products'
 import { projects } from '@/data/projects'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ['/', '/projects', '/architects-builders', '/about', '/contact', '/design-journal']
+  const staticPaths = [
+    '/',
+    '/get-started',
+    '/request-quote',
+    '/maintenance',
+    '/projects',
+    '/architects-builders',
+    '/about',
+    '/contact',
+    '/design-journal',
+  ]
 
   const productPaths = products.map((p) => `/${p.slug}`)
   const projectPaths = projects.filter((p) => !p.isPlaceholder).map((p) => `/projects/${p.slug}`)
