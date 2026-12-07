@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
     '/',
     '/get-started',
+    '/services',
     '/request-quote',
     '/maintenance',
     '/projects',
