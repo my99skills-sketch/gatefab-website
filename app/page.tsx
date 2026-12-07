@@ -1,175 +1,41 @@
 import Link from 'next/link'
 import ProcessTimeline from '@/components/ProcessTimeline'
 import FAQSection from '@/components/FAQSection'
-import CTABand from '@/components/CTABand'
-import { products } from '@/data/products'
-import { whatsappLink } from '@/lib/site-config'
 
-const homeFaqs = [
-  {
-    question: 'How much does a designer gate cost in Bangalore?',
-    answer:
-      'Gate pricing depends on dimensions, design complexity, material, thickness, fabrication structure, finish, hardware and installation requirements. Share your opening size and design preference on WhatsApp for a custom estimate.',
-  },
-  {
-    question: 'MS vs SS gate — which is better?',
-    answer:
-      'MS offers strength and design flexibility at a lower cost; SS offers corrosion resistance and lower long-term maintenance. The right choice depends on your budget, design and site exposure.',
-  },
-  {
-    question: 'Can I see a 3D design before fabrication?',
-    answer: 'Yes — every Gatefab gate is visualized in 3D so you can review the design before manufacturing begins.',
-  },
-  {
-    question: 'Does Gatefab install the gate as well?',
-    answer: 'Yes — professional installation at your site is part of the Gatefab process, following fabrication and finishing.',
-  },
+const faqs = [
+ { question: 'How does Gatefab work?', answer: 'Share your fabrication requirement. Gatefab reviews the scope, identifies suitable partners where available, helps compare quotations and coordinates agreed project milestones.' },
+ { question: 'Will I receive multiple quotations?', answer: 'Gatefab aims to provide a useful comparison from suitable available partners. The number of quotations depends on project type, location, capability and availability; a fixed number is not guaranteed.' },
+ { question: 'Can I share drawings?', answer: 'You can share drawings or reference images during the enquiry. Discuss intended recipients and use before sharing confidential technical files.' },
+ { question: 'Can Gatefab help with repairs?', answer: 'Submit a maintenance request for supported gate and metalwork categories. Provider, scope, charges and timing are confirmed before service.' },
 ]
-
-const gateCategories = products.filter((p) =>
-  ['designer-gates-bangalore', 'laser-cut-gates-bangalore', 'villa-gates-bangalore', 'ms-gates-bangalore', 'ss-gates-bangalore', 'sliding-gates-bangalore', 'swing-gates-bangalore'].includes(
-    p.slug
-  )
-)
-
+const categories = [
+ ['Designer & main gates','Custom gates for villas, homes and commercial properties.'],
+ ['Sliding & swing gates','Gate systems planned around opening, site and usage.'],
+ ['Railings & safety doors','Architectural and functional metalwork for properties.'],
+ ['Laser-cut facades & screens','Patterned metal panels and architectural screens.'],
+ ['Pergolas & staircases','Custom metal structures assessed project by project.'],
+ ['Custom metal fabrication','Special requirements reviewed case by case.'],
+]
 export default function HomePage() {
-  return (
-    <>
-      {/* HERO */}
-      <section className="container-page pt-14 md:pt-20 pb-16 grid lg:grid-cols-12 gap-10 items-end">
-        <div className="lg:col-span-6">
-          <div className="eyebrow mb-5">Premium Designer Gates · Bangalore</div>
-          <h1 className="text-5xl md:text-6xl leading-[1.05] mb-6">
-            Premium Designer Gates for Modern Bangalore Villas
-          </h1>
-          <p className="text-lg text-ink/70 leading-relaxed mb-8 max-w-xl">
-            Custom-designed, precision-fabricated architectural gates engineered for villas,
-            independent homes and premium properties across Bangalore.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <Link href="/contact" className="btn-primary">Design My Gate</Link>
-            <Link href="/designer-gates-bangalore" className="btn-secondary">View Gate Designs</Link>
-          </div>
-          <div className="flex gap-6 mt-8 text-sm font-mono text-ink/60">
-            <a href={whatsappLink('Hi Gatefab, I would like to discuss a custom designer gate.')} className="hover:text-bronze">
-              WhatsApp →
-            </a>
-            <a href="/contact" className="hover:text-bronze">Call Gatefab →</a>
-          </div>
-        </div>
-
-        <div className="lg:col-span-6">
-          <div className="blueprint-frame aspect-[4/5] md:aspect-[5/4] bg-ink/5 border border-ink/10 overflow-hidden">
-        <img
-        src="/images/gatefab-hero.jpg"
-        alt="Premium designer gate for a modern Bangalore villa"
-        className="w-full h-full object-cover"
-        />
-      </div>
-        </div>
-      </section>
-
-      {/* BRAND INTRO */}
-      <section className="container-page py-20 border-t border-ink/10">
-        <div className="max-w-3xl">
-          <h2 className="text-4xl md:text-5xl mb-6">
-            More Than a Gate. It&rsquo;s the Entrance to Your Architecture.
-          </h2>
-          <p className="text-ink/70 leading-relaxed text-lg">
-            Gatefab designs and manufactures premium architectural gates by combining contemporary
-            design, precision laser cutting, engineered fabrication, premium finishing and
-            professional installation into a single, disciplined process — built around your
-            property, not a catalogue.
-          </p>
-        </div>
-      </section>
-
-      {/* PRODUCT CATEGORIES */}
-      <section className="container-page py-16">
-        <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
-          <div>
-            <div className="eyebrow mb-3">What We Build</div>
-            <h2 className="text-4xl md:text-5xl">Designer Gates, Engineered for Bangalore</h2>
-          </div>
-          <Link href="/designer-gates-bangalore" className="text-sm font-mono underline underline-offset-4 hover:text-bronze">
-            View all gate types →
-          </Link>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {gateCategories.map((p) => (
-            <Link
-              key={p.slug}
-              href={`/${p.slug}`}
-              className="group blueprint-frame block border border-ink/10 bg-paper p-6 hover:border-bronze/60 transition-colors"
-            >
-              <div className="aspect-square bg-ink/5 mb-5 flex items-center justify-center">
-                <span className="text-ink/30 text-xs font-mono">[ image ]</span>
-              </div>
-              <h3 className="font-display text-xl mb-2 group-hover:text-bronze transition-colors">{p.name}</h3>
-              <p className="text-sm text-ink/60 leading-relaxed">{p.metaDescription.slice(0, 90)}…</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <ProcessTimeline />
-
-      {/* WHY GATEFAB */}
-      <section className="bg-paper border-y border-ink/10">
-        <div className="container-page py-24">
-          <div className="eyebrow mb-3">Why Gatefab</div>
-          <h2 className="text-4xl md:text-5xl mb-14 max-w-2xl">A Design Studio That Also Builds</h2>
-          <div className="grid md:grid-cols-3 gap-x-10 gap-y-12">
-            {[
-              ['Design First', 'Every project begins by understanding the architecture and entrance.'],
-              ['Custom Engineering', 'Every gate is designed around actual dimensions, structure and usage.'],
-              ['3D Visualization', 'Customers can visualize the proposed gate before fabrication.'],
-              ['Precision Laser Cutting', 'Detailed patterns are manufactured with CNC laser technology.'],
-              ['Premium Fabrication', 'Engineered tube structures and precision fabrication.'],
-              ['Installation', 'Complete professional installation at the project site.'],
-            ].map(([title, desc]) => (
-              <div key={title} className="border-t border-ink/15 pt-5">
-                <h3 className="font-display text-xl mb-2">{title}</h3>
-                <p className="text-sm text-ink/60 leading-relaxed">{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ARCHITECTS & BUILDERS TEASER */}
-      <section className="container-page py-24 grid lg:grid-cols-2 gap-10 items-center">
-        <div className="blueprint-frame aspect-video bg-ink/5 border border-ink/10 flex items-center justify-center order-2 lg:order-1">
-          <span className="text-ink/40 text-sm font-mono">[ architect/builder project photo ]</span>
-        </div>
-        <div className="order-1 lg:order-2">
-          <div className="eyebrow mb-3">For Architects & Builders</div>
-          <h2 className="text-4xl mb-5">Your Design. Our Engineering. One Seamless Execution.</h2>
-          <p className="text-ink/70 leading-relaxed mb-7">
-            Design assistance, 3D visualization, CAD/DXF support, technical drawings, material
-            samples and full fabrication-to-installation execution for architects, builders and
-            developers.
-          </p>
-          <Link href="/architects-builders" className="btn-secondary">Become a Gatefab Partner</Link>
-        </div>
-      </section>
-
-      {/* SERVICE AREA */}
-      <section className="container-page pb-24">
-        <div className="eyebrow mb-3">Service Area</div>
-        <h2 className="text-3xl mb-4">Serving Bangalore &amp; Bengaluru</h2>
-        <p className="text-ink/60 max-w-2xl leading-relaxed">
-          Gatefab designs, fabricates and installs across Bangalore, including Whitefield, Sarjapur
-          Road, Electronic City, HSR Layout, Koramangala and surrounding areas.
-          <span className="block mt-2 text-xs font-mono text-ink/40">
-            [ Confirm and prune this list to areas with genuine service/project evidence — see
-            data/products.ts and lib/site-config.ts serviceAreas. ]
-          </span>
-        </p>
-      </section>
-
-      <FAQSection faqs={homeFaqs} />
-      <CTABand />
-    </>
-  )
+ return <>
+  <section className="container-page grid items-center gap-10 pb-16 pt-14 md:pb-24 md:pt-20 lg:grid-cols-2">
+   <div>
+    <div className="eyebrow mb-5">A managed metalwork marketplace · Bangalore</div>
+    <h1 className="max-w-2xl text-5xl leading-[1.05] md:text-6xl">Your metalwork project. The right partner. One coordinated journey.</h1>
+    <p className="mb-8 mt-6 max-w-xl text-lg leading-relaxed text-ink/65">From a new designer gate to a repair on an existing installation, Gatefab helps you explain the requirement, connect with suitable fabrication partners and keep the work organised.</p>
+    <div className="flex flex-wrap gap-3"><Link href="/get-started" className="btn-primary">Start a request</Link><Link href="/projects" className="btn-secondary">Explore projects</Link></div>
+    <p className="mt-6 text-xs font-mono text-ink/45">Bangalore service network · Fabrication & maintenance enquiries</p>
+   </div>
+   <div className="blueprint-frame overflow-hidden border border-ink/10 bg-ink/5"><img src="/images/gatefab-hero.jpg" alt="Architectural metal gate design by Gatefab" className="aspect-[4/3] w-full object-cover" /></div>
+  </section>
+  <section className="border-y border-ink/10 bg-paper"><div className="container-page grid gap-6 py-10 md:grid-cols-2">
+   <Link href="/request-quote" className="group border border-ink/15 p-7 transition-colors hover:border-bronze md:p-9"><div className="eyebrow mb-3">01 / New project</div><h2 className="text-3xl">I need fabrication</h2><p className="mt-3 max-w-lg text-sm leading-relaxed text-ink/60">Gates, railings, safety doors, facades, pergolas, staircases and custom metalwork.</p><span className="mt-6 inline-block text-sm font-mono underline underline-offset-4 group-hover:text-bronze">Request a quotation →</span></Link>
+   <Link href="/maintenance" className="group border border-ink/15 p-7 transition-colors hover:border-bronze md:p-9"><div className="eyebrow mb-3">02 / Existing installation</div><h2 className="text-3xl">I need maintenance</h2><p className="mt-3 max-w-lg text-sm leading-relaxed text-ink/60">Gate hinges, rollers, tracks, locks, welding, automation and metalwork repairs.</p><span className="mt-6 inline-block text-sm font-mono underline underline-offset-4 group-hover:text-bronze">Request service support →</span></Link>
+  </div></section>
+  <section className="container-page py-20"><div className="eyebrow mb-3">What we coordinate</div><h2 className="max-w-2xl text-4xl md:text-5xl">Metalwork for the built environment.</h2><div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{categories.map(([title,desc],i)=><article key={title} className="border-t border-ink/20 pt-5"><div className="font-mono text-xs text-bronze">0{i+1}</div><h3 className="mt-3 text-xl">{title}</h3><p className="mt-2 text-sm leading-relaxed text-ink/60">{desc}</p></article>)}</div><div className="mt-8 flex flex-wrap gap-4"><Link href="/designer-gates-bangalore" className="text-sm underline underline-offset-4">Explore gates</Link><Link href="/architectural-railings-bangalore" className="text-sm underline underline-offset-4">Explore railings</Link><Link href="/laser-cut-facades-bangalore" className="text-sm underline underline-offset-4">Explore facades</Link></div></section>
+  <section id="how-it-works" className="border-y border-ink/10 bg-paper py-4"><div className="container-page py-16"><div className="eyebrow mb-3">The Gatefab process</div><h2 className="mb-10 text-4xl md:text-5xl">A clearer way to get work done.</h2><ProcessTimeline /></div></section>
+  <section className="container-page py-20"><div className="grid gap-8 lg:grid-cols-2 lg:items-center"><div><div className="eyebrow mb-3">A managed network</div><h2 className="text-4xl md:text-5xl">More than a list of fabricators.</h2></div><p className="leading-relaxed text-ink/65">Gatefab helps structure the enquiry, identify partners whose stated capabilities fit the requirement, organise quotation details and coordinate agreed milestones. Final scope, technical suitability, price and schedule are confirmed with the customer and service provider before work begins.</p></div><div className="mt-10 grid gap-6 md:grid-cols-3">{[['Clear requirements','A guided enquiry captures the project details needed for a useful review.'],['Suitable partner options','Suggestions depend on category capability, location and current availability.'],['Documented coordination','Keep agreed scope, quotation, updates and handover information together.']].map(([title,body])=><article key={title} className="border-t border-ink/15 pt-5"><h3 className="text-xl">{title}</h3><p className="mt-2 text-sm leading-relaxed text-ink/60">{body}</p></article>)}</div></section>
+  <section className="bg-ink text-paper"><div className="container-page py-20 text-center"><div className="eyebrow text-bronze-light">Start with your requirement</div><h2 className="mx-auto mt-4 max-w-3xl text-4xl md:text-5xl">Tell us what you need. We’ll help with the next step.</h2><div className="mt-8 flex flex-wrap justify-center gap-3"><Link href="/get-started" className="btn-primary bg-bronze hover:bg-bronze-dark">Get started</Link><Link href="/maintenance" className="btn-secondary border-paper/40 text-paper hover:border-paper">Maintenance support</Link></div></div></section>
+  <section className="container-page py-16"><FAQSection faqs={faqs} /></section>
+ </>
 }
